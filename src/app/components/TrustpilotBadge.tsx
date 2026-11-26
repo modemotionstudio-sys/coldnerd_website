@@ -50,10 +50,10 @@ export function TrustpilotBadge() {
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 2.3, ease: "easeOut" }}
-      // The Mini TrustBox is 150px tall with empty space at the bottom. On desktop the negative margins let it
-      // overlap that space instead of making the hero taller (which pushed the headline into the navbar).
-      className="shrink-0 w-[240px] lg:-mt-5 lg:-mb-[60px]"
-      style={{ height: TRUSTPILOT.height }}
+      // Tall TrustBoxes (e.g. "Mini", 150px) have empty space at the bottom. On desktop the negative margins let
+      // them overlap that space instead of making the hero taller (which pushed the headline into the navbar).
+      className={`shrink-0 ${parseInt(TRUSTPILOT.height) > 100 ? "lg:-mt-5 lg:-mb-[60px]" : ""}`}
+      style={{ height: TRUSTPILOT.height, width: TRUSTPILOT.width, marginLeft: `-${TRUSTPILOT.nudgeLeft}` }}
     >
       <div
         ref={ref}
